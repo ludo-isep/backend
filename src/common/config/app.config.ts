@@ -4,18 +4,21 @@ import { MissingEnvError } from './missing-env-error.config';
 export const appConfig = {
   postgres_url: validateEnv('POSTGRES_URL'),
 
-  node_env: validateEnv('NODE_ENV'),
-  backend_port: validateEnv('PORT'),
-  frontend_url: validateEnv('FRONTEND_URL'),
+  postgres_user: validateEnv('POSTGRES_USER'),
+  postgres_password: validateEnv('POSTGRES_PASSWORD'),
+  postgres_db: validateEnv('POSTGRES_DB'),
+  postgres_port: validateEnv('POSTGRES_PORT'),
 
-  jwt_secret: validateEnv('JWT_SECRET'),
-  jwt_expiration: validateEnv('JWT_EXPIRATION'),
+  backend_port: validateEnv('BACKEND_PORT'),
 
   keycloak_url: validateEnv('KEYCLOAK_URL'),
   keycloak_realm: validateEnv('KEYCLOAK_REALM'),
   keycloak_client_id: validateEnv('KEYCLOAK_CLIENT_ID'),
   keycloak_client_secret: validateEnv('KEYCLOAK_CLIENT_SECRET'),
   keycloak_callback_url: validateEnv('KEYCLOAK_CALLBACK_URL'),
+  session_secret: validateEnv('SESSION_SECRET'),
+
+  node_env: validateEnv('NODE_ENV'),
 };
 
 function validateEnv(key: string): string {
