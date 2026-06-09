@@ -4,6 +4,7 @@ import {
   ArgumentsHost,
   HttpException,
   HttpStatus,
+  BadRequestException,
 } from '@nestjs/common';
 import { Response } from 'express';
 import { ErrorResponse } from '../interfaces/api-response.interface';
@@ -21,13 +22,31 @@ export class HttpExceptionFilter implements ExceptionFilter {
     if (exception instanceof HttpException) {
       status = exception.getStatus();
       const exceptionResponse = exception.getResponse();
-      
-      if (typeof exceptionResponse === 'string') {
-        message = exceptionResponse;
-        code = this.mapStatusToCode(status);
-      } else if (typeof exceptionResponse === 'object' && exceptionResponse !== null) {
-        message = (exceptionResponse as any).message || message;
-        code = (exceptionResponse as any).code || this.mapStatusToCode(status);
+
+      if (
+        exception instanceof BadRequestException &&
+        typeof exceptionResponse === 'object'
+      ) {
+        const validationErrors = (exceptionResponse as any).message;
+        if (Array.isArray(validationErrors) && validationErrors.length > 0) {
+          message = validationErrors.join(', ');
+          code = 'VALIDATION_ERROR';
+        } else {
+          message = (exceptionResponse as any).message || message;
+          code = this.mapStatusToCode(status);
+        }
+      } else {
+        if (typeof exceptionResponse === 'string') {
+          message = exceptionResponse;
+          code = this.mapStatusToCode(status);
+        } else if (
+          typeof exceptionResponse === 'object' &&
+          exceptionResponse !== null
+        ) {
+          message = (exceptionResponse as any).message || message;
+          code =
+            (exceptionResponse as any).code || this.mapStatusToCode(status);
+        }
       }
     }
 
