@@ -1,17 +1,3 @@
-process.env.POSTGRES_URL = 'postgres://myuser:mypassword@localhost:5432/isep_db';
-process.env.POSTGRES_USER = 'myuser';
-process.env.POSTGRES_PASSWORD = 'mypassword';
-process.env.POSTGRES_DB = 'isep_db';
-process.env.POSTGRES_PORT = '5432';
-process.env.BACKEND_PORT = '3000';
-process.env.KEYCLOAK_URL = 'http://localhost:8080';
-process.env.KEYCLOAK_REALM = 'ludo';
-process.env.KEYCLOAK_CLIENT_ID = 'ludo-app';
-process.env.KEYCLOAK_CLIENT_SECRET = 'secret';
-process.env.KEYCLOAK_CALLBACK_URL = 'http://localhost:3000/auth/oauth/callback';
-process.env.SESSION_SECRET = 'secret';
-process.env.NODE_ENV = 'test';
-
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
